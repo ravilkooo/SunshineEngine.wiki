@@ -96,6 +96,26 @@ LUA_REGISTER_COMPONENT(
 Note:
 - Always `#undef` temporary helper macros (like `ADD_FIELD`).
 
+## Step 3 - Register all
+3.1 - For register component
+For get any component from GameObject need add his to this macros from ComponentBindings.h:
+```cpp
+// Macro list of GameObject getters to expose in Lua
+#ifndef GAMEOBJECT_LUA_GETTERS_APPLY
+#define GAMEOBJECT_LUA_GETTERS_APPLY(F) \
+    F(TransformComponent, "getTransform") , \
+    F(RenderComponent, "getRender") , \
+    F(PerceptionComponent, "getPerception")
+#endif
+```
+3.2 - For register singleton
+For get any singleton class you need add his to RegisterAll from ComponentBindings.cpp. Example:
+```cpp
+    lua.set_function("PerceptionSystem", []() -> PerceptionSystem& {
+        return PerceptionSystem::Get();
+        });
+```
+
 ## Using from Lua
 ```lua
 local c = self.owner:getMyComp()
