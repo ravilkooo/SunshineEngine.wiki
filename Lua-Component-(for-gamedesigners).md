@@ -1,4 +1,4 @@
-# Lua Scripting Documentation
+# Lua Component Scripting Documentation
 
 Complete guide to using Lua scripts to manage game object components through the engine.
 
@@ -53,9 +53,11 @@ All fields are represented as Vector3 structures and can be read and modified di
 | `m_position` | Vector3 | Object position in world space |
 | `m_rotation` | Vector3 | Object rotation in world space (in degrees or radians) |
 | `m_scaleFactor` | Vector3 | Object scale in world space |
+<!--
 | `m_localPosition` | Vector3 | Object position relative to parent object |
 | `m_localRotation` | Vector3 | Object rotation relative to parent object |
 | `m_localScaleFactor` | Vector3 | Object scale relative to parent object |
+-->
 
 ### Usage Examples
 
