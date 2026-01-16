@@ -8,9 +8,10 @@ Complete guide to using Lua scripts to manage game object components through the
 
 1. [Introduction](#introduction)
 2. [TransformComponent](#transformcomponent)
-3. [PerceptionComponent](#perceptioncomponent)
-4. [PerceptionSystem](#perceptionsystem)
-5. [Usage Examples](#usage-examples)
+3. [PhysicsComponent](#physicscomponent)
+4. [PerceptionComponent](#perceptioncomponent)
+5. [PerceptionSystem](#perceptionsystem)
+6. [Usage Examples](#usage-examples)
 
 ---
 
@@ -79,6 +80,196 @@ transform.m_scaleFactor = {x = 2.0, y = 2.0, z = 2.0}
 -- Different scales per axis
 transform.m_scaleFactor = {x = 1.0, y = 2.0, z = 1.5}
 ```
+
+---
+
+## PhysicsComponent
+
+The physics component provides access to the Jolt Physics engine. It allows you to apply forces, impulses, torques, and query velocities and positions of physics bodies.
+
+### Getting the Component
+
+```lua
+local physics = getPhysics(gameObject)
+```
+
+**Note:** PhysicsComponent must be previously added to the game object in the editor or through code.
+
+### Methods
+
+#### Force and Impulse
+
+##### `AddForce(force)`
+
+Applies a continuous force to the physics body.
+
+```lua
+physics:AddForce({x = 100.0, y = 0.0, z = 0.0})
+```
+
+**Parameters:**
+- `force` (Vector3): Force vector to apply
+
+##### `AddImpulse(impulse)`
+
+Applies an instantaneous impulse to the physics body.
+
+```lua
+physics:AddImpulse({x = 500.0, y = 1000.0, z = 0.0})
+```
+
+**Parameters:**
+- `impulse` (Vector3): Impulse vector to apply
+
+##### `AddTorque(torque)`
+
+Applies a continuous rotational torque to the physics body.
+
+```lua
+physics:AddTorque({x = 0.0, y = 50.0, z = 0.0})
+```
+
+**Parameters:**
+- `torque` (Vector3): Torque vector to apply
+
+##### `AddAngularImpulse(angularImpulse)`
+
+Applies an instantaneous angular impulse to the physics body.
+
+```lua
+physics:AddAngularImpulse({x = 10.0, y = 20.0, z = 0.0})
+```
+
+**Parameters:**
+- `angularImpulse` (Vector3): Angular impulse vector to apply
+
+---
+
+#### Query Methods
+
+##### `GetAccumulatedForce()`
+
+Gets the accumulated force on the physics body.
+
+```lua
+local force = physics:GetAccumulatedForce()
+print("Accumulated force:", force.x, force.y, force.z)
+```
+
+**Returns:** Vector3
+
+##### `GetAccumulatedTorque()`
+
+Gets the accumulated torque on the physics body.
+
+```lua
+local torque = physics:GetAccumulatedTorque()
+```
+
+**Returns:** Vector3
+
+##### `GetLinearVelocity()`
+
+Gets the current linear velocity of the physics body.
+
+```lua
+local velocity = physics:GetLinearVelocity()
+local speed = math.sqrt(velocity.x * velocity.x + velocity.y * velocity.y + velocity.z * velocity.z)
+print("Speed:", speed)
+```
+
+**Returns:** Vector3
+
+##### `GetAngularVelocity()`
+
+Gets the current angular velocity of the physics body.
+
+```lua
+local angularVel = physics:GetAngularVelocity()
+```
+
+**Returns:** Vector3
+
+##### `GetPointVelocity(point)`
+
+Gets the velocity at a specific point on the physics body.
+
+```lua
+local pointVel = physics:GetPointVelocity({x = 0.0, y = 1.0, z = 0.0})
+```
+
+**Parameters:**
+- `point` (Vector3): World space point to query
+
+**Returns:** Vector3
+
+##### `GetPosition()`
+
+Gets the current position of the physics body.
+
+```lua
+local pos = physics:GetPosition()
+print("Position:", pos.x, pos.y, pos.z)
+```
+
+**Returns:** Vector3
+
+##### `GetRotation()`
+
+Gets the current rotation of the physics body as a quaternion.
+
+```lua
+local rot = physics:GetRotation()
+print("Rotation quaternion:", rot)
+```
+
+**Returns:** Quaternion
+
+---
+
+#### Reset Methods
+
+##### `ResetForce()`
+
+Clears all accumulated forces on the physics body.
+
+```lua
+physics:ResetForce()
+```
+
+##### `ResetTorque()`
+
+Clears all accumulated torques on the physics body.
+
+```lua
+physics:ResetTorque()
+```
+
+---
+
+#### Velocity Control
+
+##### `SetLinearVelocity(velocity)`
+
+Directly sets the linear velocity of the physics body.
+
+```lua
+physics:SetLinearVelocity({x = 10.0, y = 0.0, z = 5.0})
+```
+
+**Parameters:**
+- `velocity` (Vector3): Target velocity
+
+##### `SetAngularVelocity(angularVelocity)`
+
+Directly sets the angular velocity of the physics body.
+
+```lua
+physics:SetAngularVelocity({x = 0.0, y = 90.0, z = 0.0})
+```
+
+**Parameters:**
+- `angularVelocity` (Vector3): Target angular velocity
 
 ---
 
