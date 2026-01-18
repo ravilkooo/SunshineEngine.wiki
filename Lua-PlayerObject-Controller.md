@@ -281,6 +281,10 @@ physics:addTorque(vector3)          -- Apply rotational torque
 physics:addAngularImpulse(vector3)  -- Apply instantaneous angular impulse
 ```
 
+> [!NOTE]
+> addForce() in unstable. Use addImpulse() instead.
+> addTorque() in unstable. Use addAngularImpulse() instead.
+
 **Query Methods:**
 ```lua
 physics:getAccumulatedForce()    -- Returns Vector3
