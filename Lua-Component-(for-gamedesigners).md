@@ -7,12 +7,15 @@ Complete guide to using Lua scripts to manage game object components through the
 ## Table of Contents
 
 1. [Introduction](#introduction)
-2. [TransformComponent](#transformcomponent)
-3. [PhysicsComponent](#physicscomponent)
-4. [CameraComponent](#cameracomponent)
-5. [PerceptionComponent](#perceptioncomponent)
-6. [PerceptionSystem](#perceptionsystem)
-7. [Usage Examples](#usage-examples)
+2. [Data Structures](#data-structures)
+3. [GameObject & Scene Helpers](#gameobject--scene-helpers)
+4. [TransformComponent](#transformcomponent)
+5. [PhysicsComponent](#physicscomponent)
+6. [CameraComponent](#cameracomponent)
+7. [PerceptionComponent](#perceptioncomponent)
+8. [PerceptionSystem](#perceptionsystem)
+9. [Usage Examples](#usage-examples)
+10. [Tips and Recommendations](#tips-and-recommendations)
 
 ---
 
@@ -31,6 +34,62 @@ local position = transform.m_position
 
 -- Call component methods
 perception:setSightRadius(100.0)
+```
+
+---
+
+## Data Structures
+
+### Vector3
+
+Used to represent position, rotation, and scale.
+
+```lua
+local vec = {
+    x = 10.0,
+    y = 20.0,
+    z = 30.0
+}
+```
+
+---
+
+## GameObject & Scene Helpers
+
+The engine exposes a small set of helpers for working with game objects and their UUIDs from Lua.
+
+### `GameObject:getUUID()`
+
+- **Returns:** `UUID` (an `SE::UUIDhilo` wrapper with numeric fields `hi` and `lo`)
+- Use `id:toString()` to get a human-readable UUID string.
+- The `UUID` is a 32-bit split representation (`hi` / `lo`) to avoid precision loss in Lua numbers.
+
+Example:
+
+```lua
+local id = gameObject:getUUID()
+print("UUID hi=", id.hi, "lo=", id.lo)
+print("UUID string:", id:toString())
+```
+
+### Scene helpers
+
+- `removeGameObjectByUUID(uuid)` — remove a game object (and its children) from the active scene. Accepts a `UUID` (hi/lo) value.
+- `getGameObjectByUUID(uuid)` — returns the `GameObject` instance for the given `UUID`, or `nil` if not found.
+
+Examples:
+
+```lua
+-- Remove an object by UUID
+local id = gameObject:getUUID()
+removeGameObjectByUUID(id)
+
+-- Find an object by UUID and access its transform
+local other = getGameObjectByUUID(id)
+if other then
+    local t = other:getTransform()
+    print("Found object position:", t.m_position.x, t.m_position.y, t.m_position.z)
+end
 ```
 
 ---
@@ -1300,22 +1359,6 @@ end)
 - Register teams properly at level start
 - Make sure target relationships between teams are set before adding objects
 - Use different team IDs for different factions or enemy types
-
----
-
-## Data Structures
-
-### Vector3
-
-Used to represent position, rotation, and scale.
-
-```lua
-local vec = {
-    x = 10.0,
-    y = 20.0,
-    z = 30.0
-}
-```
 
 ---
 
