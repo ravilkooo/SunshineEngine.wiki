@@ -101,14 +101,74 @@ end
 
 ---
 
+### `UUID` (`SE::UUIDhilo`)
+
+The engine exposes a `UUID` usertype (implemented as `SE::UUIDhilo`) for safe 32-bit access from Lua. This represents a 64-bit UUID split into two 32-bit integers to avoid precision loss in Lua numbers.
+
+- Fields: `hi` (uint32), `lo` (uint32)
+- Methods: `toString()` — returns the full UUID as a string
+- Comparison: `isEqual(other)` — compares `hi` and `lo` fields
+
+Example:
+
+```lua
+local id = UUID() -- constructor
+id.hi = 12345
+id.lo = 67890
+print(id:toString())
+```
+
+### `PlayerObject` and `GameObject` UUID access
+
+Both `PlayerObject` and `GameObject` expose a `getUUID()` method which returns the `UUID` (`SE::UUIDhilo`) representing the object's identifier. `PlayerObject` also exposes `getName()`.
+
+Example:
+
+```lua
+local pid = player:getUUID()
+print("Player UUID:", pid:toString())
+print("Player name:", player:getName())
+```
+
+For any `GameObject` (base type) the following getters are available (component getters shown here as examples):
+
+```lua
+local t = gameObject:getTransform()   -- returns TransformComponent
+local p = gameObject:getPhysics()     -- returns PhysicsComponent (if present)
+local name = gameObject:getName()      -- object name (string)
+local id = gameObject:getUUID()        -- returns UUID (hi/lo)
+```
+
+### Scene helpers
+
+- `removeGameObjectByUUID(uuid)` — remove a game object (and its children) from the active scene; accepts a `UUID` (hi/lo) value.
+- `getGameObjectByUUID(uuid)` — returns the `GameObject` instance for the given `UUID`, or `nil` if not found.
+
+Examples:
+
+```lua
+-- Remove an object by UUID
+local id = someObject:getUUID()
+removeGameObjectByUUID(id)
+
+-- Find an object by UUID and access its transform
+local other = getGameObjectByUUID(id)
+if other then
+    local t = other:getTransform()
+    print("Found object position:", t.m_position.x, t.m_position.y, t.m_position.z)
+end
+```
+
+---
+
 ### TransformComponent
 
 Represents position, rotation, and scale of the player object.
 
 **Properties:**
-- `position` (Vector3) - World position, read/write
-- `rotation` (Vector3) - Rotation in Euler angles (x, y, z), read/write  
-- `scale` (Vector3) - Scale factors, read/write
+- `m_position` (Vector3) - World position, read/write
+- `m_rotation` (Vector3) - Rotation in Euler angles (x, y, z), read/write  
+- `m_scale` (Vector3) - Scale factors, read/write
 
 **Example:**
 ```lua
@@ -117,15 +177,15 @@ function onMoveForward(action)
         local transform = player:getTransform()
         
         -- Modify position directly
-        transform.position.x = transform.position.x + 0.1
-        transform.position.y = transform.position.y + 0.1
-        transform.position.z = transform.position.z + 0.1
+        transform.m_position.x = transform.m_position.x + 0.1
+        transform.m_position.y = transform.m_position.y + 0.1
+        transform.m_position.z = transform.m_position.z + 0.1
         
         -- Rotate player
-        transform.rotation.y = transform.rotation.y + 0.1
+        transform.m_rotation.y = transform.m_rotation.y + 0.1
         
         -- Scale player
-        transform.scale.x = 2.0
+        transform.m_scale.x = 2.0
     end
 end
 ```
@@ -253,7 +313,7 @@ function onLookAround(deltaX, deltaY, wheelDelta)
     local pitchDelta = deltaY * sensitivity * deltaTime
 
     local transform = player:getTransform()
-    transform.rotation.y = transform.rotation.y + yawDelta
+    transform.m_rotation.y = transform.m_rotation.y + yawDelta
     
     -- Zoom with mouse wheel
     if wheelDelta ~= 0 then
@@ -362,9 +422,9 @@ function onMoveForward(action)
     if action == "down" then
         print("Moving forward...")
         local forward = camera.forward
-        transform.position.x = transform.position.x + forward.x * moveSpeed
-        transform.position.y = transform.position.y + forward.y * moveSpeed
-        transform.position.z = transform.position.z + forward.z * moveSpeed
+        transform.m_position.x = transform.m_position.x + forward.x * moveSpeed
+        transform.m_position.y = transform.m_position.y + forward.y * moveSpeed
+        transform.m_position.z = transform.m_position.z + forward.z * moveSpeed
     end
 end
 
@@ -378,9 +438,9 @@ function onMoveBackward(action)
     if action == "down" then
         print("Moving backward...")
         local forward = camera.forward
-        transform.position.x = transform.position.x - forward.x * moveSpeed
-        transform.position.y = transform.position.y - forward.y * moveSpeed
-        transform.position.z = transform.position.z - forward.z * moveSpeed
+        transform.m_position.x = transform.m_position.x - forward.x * moveSpeed
+        transform.m_position.y = transform.m_position.y - forward.y * moveSpeed
+        transform.m_position.z = transform.m_position.z - forward.z * moveSpeed
     end
 end
 
@@ -394,9 +454,9 @@ function onStrafeLeft(action)
     if action == "down" then
         print("Strafing left...")
         local right = camera.right
-        transform.position.x = transform.position.x - right.x * moveSpeed
-        transform.position.y = transform.position.y - right.y * moveSpeed
-        transform.position.z = transform.position.z - right.z * moveSpeed
+        transform.m_position.x = transform.m_position.x - right.x * moveSpeed
+        transform.m_position.y = transform.m_position.y - right.y * moveSpeed
+        transform.m_position.z = transform.m_position.z - right.z * moveSpeed
     end
 end
 
@@ -410,9 +470,9 @@ function onStrafeRight(action)
     if action == "down" then
         print("Strafing right...")
         local right = camera.right
-        transform.position.x = transform.position.x + right.x * moveSpeed
-        transform.position.y = transform.position.y + right.y * moveSpeed
-        transform.position.z = transform.position.z + right.z * moveSpeed
+        transform.m_position.x = transform.m_position.x + right.x * moveSpeed
+        transform.m_position.y = transform.m_position.y + right.y * moveSpeed
+        transform.m_position.z = transform.m_position.z + right.z * moveSpeed
     end
 end
 
@@ -422,7 +482,7 @@ function onJump(action)
     if action == "down" then
         print("Jump!")
         local transform = player:getTransform()
-        transform.position.y = transform.position.y + 0.5
+        transform.m_position.y = transform.m_position.y + 0.5
     end
 end
 
@@ -432,7 +492,7 @@ function onDown(action)
     if action == "down" then
         print("Go Down!")
         local transform = player:getTransform()
-        transform.position.y = transform.position.y - 0.5
+        transform.m_position.y = transform.m_position.y - 0.5
     end
 end
 ```
@@ -665,10 +725,10 @@ function onCrouch(action)
     
     local transform = player:getTransform()
     if isCrouching then
-        transform.scale.y = 0.5
+        transform.m_scale.y = 0.5
         print("Crouching")
     else
-        transform.scale.y = 1.0
+        transform.m_scale.y = 1.0
         print("Standing")
     end
 end
@@ -711,14 +771,14 @@ end
 ### Key Differences: Kinematic vs. Dynamic
 
 **Kinematic (Static Movement):**
-- Directly modify transform.position
+- Directly modify transform.m_position
 - Instant, predictable movement
 - No collision response
 - Use when: walking, scripted sequences, UI-controlled movement
 
 ```lua
 local moveSpeed = 0.1
-transform.position.x = transform.position.x + moveSpeed
+transform.m_position.x = transform.m_position.x + moveSpeed
 ```
 
 **Dynamic (Physics-Based):**
@@ -759,7 +819,7 @@ Use the `print()` function for debugging:
 
 ```lua
 print("Player name: " .. player:getName())
-print("Position: " .. player:getTransform().position.x)
+print("Position: " .. player:getTransform().m_position.x)
 print("Action triggered")
 ```
 
@@ -854,9 +914,9 @@ function onMoveForward(action)
     local transform = player:getTransform()
     local cameraComponent = player:getCameraComponent()
     local camera = cameraComponent:getCamera()
-    transform.position.x = transform.position.x + camera.forward.x * moveSpeed
-    transform.position.y = transform.position.y + camera.forward.y * moveSpeed
-    transform.position.z = transform.position.z + camera.forward.z * moveSpeed
+    transform.m_position.x = transform.m_position.x + camera.forward.x * moveSpeed
+    transform.m_position.y = transform.m_position.y + camera.forward.y * moveSpeed
+    transform.m_position.z = transform.m_position.z + camera.forward.z * moveSpeed
 end
 
 function onLookAround(deltaX, deltaY, wheelDelta)
