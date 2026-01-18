@@ -104,6 +104,9 @@ local physics = GetPhysics(gameObject)
 
 ##### `addForce(force)`
 
+> [!NOTE]
+> Unstable. Use addImpulse() instead.
+
 Applies a continuous force to the physics body.
 
 ```lua
@@ -125,6 +128,9 @@ physics:addImpulse({x = 500.0, y = 1000.0, z = 0.0})
 - `impulse` (Vector3): Impulse vector to apply
 
 ##### `addTorque(torque)`
+
+> [!NOTE]
+> Unstable. Use addAngularImpulse() instead.
 
 Applies a continuous rotational torque to the physics body.
 
@@ -278,8 +284,8 @@ physics:setAngularVelocity({x = 0.0, y = 90.0, z = 0.0})
 
 ## CameraComponent
 
-> **Warning**
-Only PlayerObject has CameraComponent!
+> [!WARNING]
+> Only PlayerObject has CameraComponent!
 
 The camera component provides control over the camera's view, position, rotation, and various camera modes. It manages the player's perspective with support for first-person, orbital, and follow camera modes.
 
