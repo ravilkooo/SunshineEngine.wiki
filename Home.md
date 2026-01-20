@@ -6,7 +6,7 @@
 
 📺 Watch the overview video here:
 - [YouTube](https://youtu.be/PQfZMqGmwHU)
-- [VK Video](https://vk.com/video359543554_456240406)
+- [VK Video](https://vkvideo.ru/playlist/359543554_2/season_undefined)
 
 > More videos will be released as the engine continues to be updated.
 
