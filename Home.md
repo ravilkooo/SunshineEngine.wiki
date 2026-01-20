@@ -5,7 +5,7 @@
 ## 1. Overview Guide
 
 📺 Watch the overview video here:
-- [YouTube](https://youtu.be/PQfZMqGmwHU)
+- [YouTube](https://youtube.com/playlist?list=PLYaUtvngCOWkHuXNp-mbLQ_tkmgm7sHEm&si=J-wMjmR6qrSwSEhl)
 - [VK Video](https://vkvideo.ru/playlist/359543554_2)
 
 > More videos will be released as the engine continues to be updated.
