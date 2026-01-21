@@ -18,7 +18,7 @@ The player camera is "attached" to the PlayerObject via a virtual shoulder (**st
 
 Additionally, you can offset the camera from its center using **Camera Offset** (X, Y, Z) parameters for precise framing around the player.
 
-<img width="50%" alt="Player camera settings wiki" src="https://github.com/user-attachments/assets/68853c28-5a02-4c10-b011-79afdbb517b6" />
+<img width="100%" alt="Player camera settings wiki" src="https://github.com/user-attachments/assets/68853c28-5a02-4c10-b011-79afdbb517b6" />
 
 > A schematic diagram illustrating camera positioning relative to PlayerObject and the effect of StickLength, Pitch, and Yaw parameters.
 
