@@ -16,18 +16,6 @@ The Perception System consists of two core parts:
 
 A `PerceptionComponent` must be registered in a `PerceptionSystem` team in order to interact with others.
 
----
-
-
-# Table of Contents
-
-1. [PerceptionComponent](## PerceptionComponent)
-2. [Callbacks (Events)](### Callbacks (Events))
-3. [Noise Emission](### Noise Emission)
-4. [Damage Perception](### Damage Perception)
-5. [PerceptionSystem](## PerceptionSystem)
-
----
 
 ## PerceptionComponent
 
