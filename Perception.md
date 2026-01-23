@@ -29,3 +29,6 @@ A `PerceptionComponent` must be registered in a `PerceptionSystem` team in order
 
 ```lua
 local perception = self.owner:getPerception()
+
+If the GameObject does not have a PerceptionComponent, this returns nil
+
