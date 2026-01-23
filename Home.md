@@ -48,7 +48,10 @@ cmake .. -G "Visual Studio 17 2022" -A x64
 ### 3) Open the solution
 Open the `Sunshine.sln` file in **Visual Studio 2022** or **Rider**.
 
-### 4) Copy `fmodL.dll`
+### 4) Build the solution
+In Visual Studio, open **CMakePredefinedTargets** and build the **ALL_BUILD** target.
+
+### 5) Copy `fmodL.dll`
 Copy the file from:
 ```
 $RepoFolder$\ThirdParty\FMOD\api\lib\x64\fmodL.dll
@@ -58,14 +61,21 @@ to:
 $RepoFolder$\build\bin\Debug
 ```
 
-### 5) Build the solution
-In Visual Studio, open **CMakePredefinedTargets** and build the **ALL_BUILD** target.
+### 6) Copy `fmod.dll`
+Copy the file from:
+```
+$RepoFolder$\ThirdParty\FMOD\api\lib\x64\fmod.dll
+```
+to:
+```
+$RepoFolder$\build\bin\Release
+```
 
-### 6) Set the startup project
+### 7) Set the startup project
 In the Solution Explorer, right-click **SunshineEditor** → **Set as Startup Project**.
 
-### 7) Launch the editor
-Run the **SunshineEditor** configuration (usually *Debug x64*) — the engine editor will open.
+### 8) Launch the editor
+Run the **SunshineEditor** configuration (*Debug x64* or *Release x64*) — the engine editor will open.
 
 ***
 
