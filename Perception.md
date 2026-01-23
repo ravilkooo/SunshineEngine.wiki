@@ -26,7 +26,7 @@ A `PerceptionComponent` must be registered in a `PerceptionSystem` team in order
 
 ### Editor Settings
 
-![1bc7bcc0-056d-4469-bfa5-82bbcfe2fad3](https://github.com/user-attachments/assets/9c5cdbfb-c45e-47f3-ad0d-72b5d1c08b00)
+![2026-01-23_14-16](https://github.com/user-attachments/assets/21ba2be5-ef82-466b-8a0a-154be7d7772f)
 
 About valuables read below
 
