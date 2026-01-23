@@ -133,7 +133,7 @@ Minimum loudness required for a sound to be considered.
 
 ```lua
 perception:setSensitivity(1.25)
-perception:getSensitivity()
+perception:getSensitivity() -> float
 ```
 
 Multiplier applied to incoming sound loudness.
@@ -154,13 +154,14 @@ Callbacks are triggered only when state changes, not every frame.
 
 ##### Adding
 ```lua
-local cbId = perception:addSightCallback(function(targetId, newCondition)
-    print("Sight changed:", targetId, newCondition)
-end) -> uint
+local cbId = perception:addSightCallback(
+    function(targetId, newCondition)
+        print("Sight changed:", targetId, newCondition)
+    end) -> uint
 ```
-**targetId** — UUID of the perceived object
+`targetId` — UUID of the perceived object
 
-**newCondition**:
+`newCondition`:
 - **true** → target became visible
 - **false** → target was lost
 
@@ -180,13 +181,14 @@ Callbacks are triggered only when makeNoise() (see below) triggers them.
 
 ##### Adding
 ```lua
-local cbId = perception:addHearingCallback(function(sourceId, loudness)
-    print("Heard noise from:", sourceId, loudness)
-end) -> uint
+local cbId = perception:addHearingCallback(
+    function(sourceId, loudness)
+        print("Heard noise from:", sourceId, loudness)
+    end) -> uint
 ```
-**sourceId** — UUID of the perceived object
+`sourceId` — UUID of the perceived object
 
-**loudness** - float number after modification with sensetivity
+`loudness` - float number after modification with sensetivity
 
 ##### Removing
 ```lua
@@ -204,13 +206,14 @@ Callbacks are triggered only when dealDamage() (see below) triggers them.
 
 ##### Adding
 ```lua
-local cbId = perception:addDamageCallback(function(instigatorId, damage)
-    print("Received damage from:", instigatorId, damage)
-end) -> uint
+local cbId = perception:addDamageCallback(
+    function(instigatorId, damage)
+        print("Received damage from:", instigatorId, damage)
+    end) -> uint
 ```
-**instigatorId** — UUID of the perceived object
+`instigatorId` — UUID of the perceived object
 
-**damage** - float number from dealDamage()
+`damage` - float number from dealDamage()
 
 ##### Removing
 ```lua
@@ -229,7 +232,7 @@ perception:makeNoise(loudness)
 
 Emits a sound event
 
-**loudness** (float) is an abstract intensity value
+`loudness` (float) is an abstract intensity value
 
 Triggers hearing callbacks on valid listeners
 
@@ -239,9 +242,9 @@ Team filtering rules apply (see below in Perception System)
 ```lua
 perception:dealDamage(instigatorPerception, damageAmount)
 ```
-**instigatorPerception** (PerceptionComponent) — source of damage
+`instigatorPerception` (PerceptionComponent) — source of damage
 
-**damageAmount** (float) — arbitrary value
+`damageAmount` (float) — arbitrary value
 
 Triggers damage callbacks
 
