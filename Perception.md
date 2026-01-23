@@ -39,6 +39,7 @@ If the GameObject does not have a PerceptionComponent, this returns nil
 ```lua
 perception:setCanSee(true)
 perception:getCanSee() -> bool
+```
 
 Disabling sight completely removes the component from sight checks.
 
@@ -47,6 +48,7 @@ Disabling sight completely removes the component from sight checks.
 ```lua
 perception:setSightRadius(25.0)
 perception:getSightRadius()
+```
 
 Maximum distance at which a target can be initially detected.
 
@@ -55,6 +57,7 @@ Maximum distance at which a target can be initially detected.
 ```lua
 perception:setLoseRadius(30.0)
 perception:getLoseRadius()
+```
 
 Distance at which a previously visible target is lost.
 This is typically larger than SightRadius to avoid flickering visibility.
@@ -64,6 +67,7 @@ This is typically larger than SightRadius to avoid flickering visibility.
 ```lua
 perception:setFieldOfView(90.0)
 perception:getFieldOfView()
+```
 
 Value is in degrees
 Represents the full vision cone
@@ -73,6 +77,7 @@ Represents the full vision cone
 ```lua
 perception:setEyesOffset(Vector3.new(0.0, 1.7, 0.0))
 perception:getEyesOffset()
+```
 
 Offset of the vision origin relative to the GameObject position.
 Commonly used to place eyes above the ground.
@@ -82,6 +87,7 @@ Commonly used to place eyes above the ground.
 ```lua
 perception:setCanSeeThroughObjects(true)
 perception:getCanSeeThroughObjects()
+```
 
 true → ignores occlusion
 false → performs physics raycast for line-of-sight
@@ -96,6 +102,7 @@ perception:setSight(
     eyesOffset,
     canSeeThroughObjects
 )
+```
 
 Convenience method for fast AI setup.
 
