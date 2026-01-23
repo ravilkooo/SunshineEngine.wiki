@@ -18,6 +18,15 @@ A `PerceptionComponent` must be registered in a `PerceptionSystem` team in order
 
 ---
 
+# Table of Contents
+
+1. [PerceptionComponent](## PerceptionComponent)
+2. [Callbacks (Events)](### Callbacks (Events))
+3. [Noise Emission](### Noise Emission)
+4. [Damage Perception](### Damage Perception)
+
+---
+
 ## PerceptionComponent
 
 `PerceptionComponent` is attached to a `GameObject` and represents its senses:
@@ -248,3 +257,74 @@ perception:dealDamage(instigatorPerception, damageAmount)
 
 Triggers damage callbacks
 
+--
+
+## PerceptionSystem
+
+The `PerceptionSystem` manages team relationships and perception rules.
+
+Here all return bool
+- **true** - action successfully finished
+- **false** - something is wrong, action denied
+
+### Lua Access
+
+```lua
+local ps = getPerceptionSystem()
+```
+
+### Team Registration and Unregistration
+```lua
+ps:registerTeam(teamId) -> bool
+ps:unregisterTeam(teamId) -> bool
+```
+
+`teamId` is uint32
+
+### Team Membership
+```lua
+ps:addToTeam(teamId, percComp) -> bool
+ps:removeFromTeam(percComp) -> bool
+```
+
+`percComp` is PerceptionComponent
+
+### Clearing Teams
+```lua
+ps:clearTeam(teamId) -> bool
+```
+
+Removes:
+
+- All team members
+
+- All sight target relationships (see below)
+
+- All hearing source relationships (see below)
+
+### Sight Relationships
+```lua
+ps:addSightTargetTeamIDsInTeam(observerTeam, targetTeam) -> bool
+```
+
+Members of observerTeam can see members of targetTeam
+
+Removal:
+
+```lua
+ps:removeSightTargetTeamIDsInTeam(observerTeam, targetTeam) -> bool
+ps:clearSightTargetTeamIDsInTeam(observerTeam) -> bool
+```
+### Hearing Relationships
+```lua
+ps:addHearingSourceTeamIDsInTeam(listenerTeam, sourceTeam) -> bool
+```
+
+Members of listenerTeam can hear sounds from sourceTeam
+
+Removal:
+
+```lua
+ps:removeHearingSourceTeamIDsInTeam(listenerTeam, sourceTeam) -> bool
+ps:clearHearingSourceTeamIDsInTeam(listenerTeam) -> bool
+```
