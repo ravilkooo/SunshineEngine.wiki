@@ -18,12 +18,14 @@ A `PerceptionComponent` must be registered in a `PerceptionSystem` team in order
 
 ---
 
+
 # Table of Contents
 
 1. [PerceptionComponent](## PerceptionComponent)
 2. [Callbacks (Events)](### Callbacks (Events))
 3. [Noise Emission](### Noise Emission)
 4. [Damage Perception](### Damage Perception)
+5. [erceptionSystem](## PerceptionSystem)
 
 ---
 
@@ -41,6 +43,11 @@ local perception = self.owner:getPerception()
 ```
 
 If the GameObject does not have a PerceptionComponent, this returns nil
+
+### Editor Settings
+
+![1bc7bcc0-056d-4469-bfa5-82bbcfe2fad3](https://github.com/user-attachments/assets/9c5cdbfb-c45e-47f3-ad0d-72b5d1c08b00)
+
 
 ### Sight (Vision)
 
@@ -257,7 +264,7 @@ perception:dealDamage(instigatorPerception, damageAmount)
 
 Triggers damage callbacks
 
---
+---
 
 ## PerceptionSystem
 
