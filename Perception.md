@@ -158,10 +158,10 @@ local cbId = perception:addSightCallback(function(targetId, newCondition)
     print("Sight changed:", targetId, newCondition)
 end) -> uint
 ```
-'targetId' — UUID of the perceived object
-'newCondition':
-'true' → target became visible
-'false' → target was lost
+**targetId** — UUID of the perceived object
+- **newCondition**:
+- **true** → target became visible
+- **false** → target was lost
 
 ##### Removing
 ```lua
