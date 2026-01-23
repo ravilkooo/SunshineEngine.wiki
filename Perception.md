@@ -36,6 +36,12 @@ A `PerceptionComponent` must be registered in a `PerceptionSystem` team in order
 - Hearing
 - Damage awareness
 
+### Editor Settings
+
+![1bc7bcc0-056d-4469-bfa5-82bbcfe2fad3](https://github.com/user-attachments/assets/9c5cdbfb-c45e-47f3-ad0d-72b5d1c08b00)
+
+About valuables read below
+
 ### Lua Access
 
 ```lua
@@ -43,10 +49,6 @@ local perception = self.owner:getPerception()
 ```
 
 If the GameObject does not have a PerceptionComponent, this returns nil
-
-### Editor Settings
-
-![1bc7bcc0-056d-4469-bfa5-82bbcfe2fad3](https://github.com/user-attachments/assets/9c5cdbfb-c45e-47f3-ad0d-72b5d1c08b00)
 
 
 ### Sight (Vision)
