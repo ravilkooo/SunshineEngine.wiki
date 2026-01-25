@@ -81,7 +81,7 @@ To reliably separate lists, start the methods with a leading comma:
 #define MYCOMP_FIELD_PAIRS MYCOMP_LUA_FIELDS_APPLY(ADD_FIELD)
 #undef  ADD_FIELD
 
-#define ADD_METHOD_WITH_LEAD(k, fn) , k, fn
+#define ADD_METHOD_WITH_LEAD(k, fn) k, fn
 #define MYCOMP_METHOD_PAIRS MYCOMP_LUA_METHODS_APPLY(ADD_METHOD_WITH_LEAD)
 #undef  ADD_METHOD_WITH_LEAD
 
