@@ -117,7 +117,6 @@ bc:CT_add("Idle", "Combat",
     function(goid, bc)
         return bc:MB_getBool("EnemyVisible") == true
     end)
-```
 
 bc:CT_add(from, to, checkFunc)
 bc:CT_has(from, to) -> bool
