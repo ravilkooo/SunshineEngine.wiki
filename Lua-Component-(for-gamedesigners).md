@@ -1620,7 +1620,7 @@ Audio tracks must be defined in `audio_tracks.json` and loaded by the engine bef
 Audio is available as a global object:
 
 ```lua
-local audio = Audio
+local audio = getAudioSystem()
 ```
 ---
 
