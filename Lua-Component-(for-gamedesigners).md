@@ -15,8 +15,9 @@ Complete guide to using Lua scripts to manage game object components through the
 7. [ParticleEmitter (Component)](#particleemittercomponent)
 8. [PerceptionComponent](#perceptioncomponent)
 9. [PerceptionSystem](#perceptionsystem)
-10. [Usage Examples](#usage-examples)
-11. [Tips and Recommendations](#tips-and-recommendations)
+10. [AudioComponent](#audiocomponent)
+11. [Usage Examples](#usage-examples)
+12. [Tips and Recommendations](#tips-and-recommendations)
 
 ---
 
@@ -1604,6 +1605,261 @@ perception1:addSightCallback(function(targetId, isDetected)
         end)
     end
 end)
+```
+
+## Audio Component
+
+The engine exposes a global **Audio** interface to Lua scripts.
+Audio tracks must be defined in `audio_tracks.json` and loaded by the engine before playback.
+
+---
+
+## Getting Audio Interface
+
+Audio is available as a global object:
+
+```lua
+local audio = Audio
+```
+---
+
+## Audio Track Names
+
+All audio functions operate on **track names**, not file paths.
+
+Track name is defined in `audio_tracks.json`:
+
+```json
+{
+  "name": "drumloop",
+  "filePath": "Audio/drumloop.wav",
+  "loop": true,
+  "volume": 1.0
+}
+```
+
+---
+## Available Methods
+
+### audio:play(name)
+
+Plays a sound with default parameters.
+
+```lua
+audio:play("drumloop")
+```
+
+---
+
+### audio:playWithParams(name, volume, loop)
+
+Plays a sound with custom volume and looping.
+
+```lua
+audio:playWithParams("drumloop", 0.8, true)
+```
+
+Parameters:
+- name (string) — track name
+- volume (float, optional)
+- loop (bool, optional)
+
+---
+
+### audio:play3D(name, x, y, z, volume, minDistance, maxDistance)
+
+Plays a spatial (3D) sound.
+
+```lua
+audio:play3D("explosion", 10.0, 2.0, -5.0, 1.0, 5.0, 50.0)
+```
+
+---
+
+### audio:stop(name)
+
+Stops a specific sound.
+
+```lua
+audio:stop("drumloop")
+```
+
+---
+
+### audio:stopAll()
+
+Stops all currently playing sounds.
+
+```lua
+audio:stopAll()
+```
+
+---
+
+### audio:pause(name, pauseState)
+
+Pauses or resumes a sound.
+
+```lua
+audio:pause("drumloop", true)   -- pause
+audio:pause("drumloop", false)  -- resume
+```
+
+---
+
+### audio:setVolume(name, volume)
+
+Sets volume for a track.
+
+```lua
+audio:setVolume("drumloop", 0.5)
+```
+
+---
+
+### audio:isPlaying(name)
+
+Checks if a sound is currently playing.
+
+```lua
+if audio:isPlaying("drumloop") then
+    print("Sound is playing")
+end
+```
+
+Returns: boolean
+
+---
+
+### audio:setSourcePosition(name, x, y, z)
+
+Updates the position of a 3D sound source.
+
+```lua
+audio:setSourcePosition("engine", 0.0, 1.5, 3.0)
+```
+
+---
+
+### audio:setListenerPosition(x, y, z)
+
+Sets the listener (camera/player) position.
+
+```lua
+audio:setListenerPosition(0.0, 1.8, 0.0)
+```
+
+---
+
+### audio:muteAll(mute)
+
+Mutes or unmutes all sounds.
+
+```lua
+audio:muteAll(true)
+audio:muteAll(false)
+```
+
+---
+
+## AudioComponent
+
+AudioComponent allows attaching audio playback directly to a GameObject.
+
+### Getting the Component
+
+```lua
+local audioComp = self.owner:getAudio()
+```
+
+---
+
+### AudioComponent Fields
+
+All fields are readable and writable from Lua.
+
+- trackName (string)
+- volume (float)
+- loop (bool)
+- playOnStart (bool)
+- spatial (bool)
+- minDistance (float)
+- maxDistance (float)
+
+Example:
+
+```lua
+audioComp.trackName = "engine"
+audioComp.volume = 0.7
+audioComp.loop = true
+audioComp.spatial = true
+audioComp.minDistance = 5.0
+audioComp.maxDistance = 40.0
+```
+
+---
+
+### audioComp:play()
+
+Plays the assigned track.
+
+- If spatial = true → plays 3D sound at owner position
+- Otherwise → plays 2D sound
+
+```lua
+audioComp:play()
+```
+
+---
+
+### audioComp:stop()
+
+Stops the sound.
+
+```lua
+audioComp:stop()
+```
+
+---
+
+### audioComp:setVolume(volume)
+
+Updates volume and applies it immediately.
+
+```lua
+audioComp:setVolume(0.4)
+```
+
+---
+
+### audioComp:updatePosition()
+
+Updates the 3D sound position to match the GameObject transform.
+
+Call this if the object is moving.
+
+```lua
+audioComp:updatePosition()
+```
+
+---
+
+## Correct Usage Pattern
+
+### Play Once (Recommended)
+
+```lua
+behavior = {}
+
+function behavior:start()
+    audio:play("drumloop", 1.0, true)
+end
+
+function behavior:update(dt)
+    return "success"
+end
+
+return behavior
 ```
 
 ---
