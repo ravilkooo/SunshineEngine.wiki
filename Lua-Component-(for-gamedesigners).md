@@ -1608,7 +1608,7 @@ perception1:addSightCallback(function(targetId, isDetected)
 end)
 ```
 
-## Audio System
+## AudioSystem
 
 The engine exposes a global **Audio** interface to Lua scripts.
 Audio tracks must be defined in `audio_tracks.json` and loaded by the engine before playback.
