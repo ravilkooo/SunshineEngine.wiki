@@ -15,9 +15,10 @@ Complete guide to using Lua scripts to manage game object components through the
 7. [ParticleEmitter (Component)](#particleemittercomponent)
 8. [PerceptionComponent](#perceptioncomponent)
 9. [PerceptionSystem](#perceptionsystem)
-10. [AudioComponent](#audiocomponent)
-11. [Usage Examples](#usage-examples)
-12. [Tips and Recommendations](#tips-and-recommendations)
+10. [AudioSystem](#audiosystem)
+11. [AudioComponent](#audiocomponent)
+12. [Usage Examples](#usage-examples)
+13. [Tips and Recommendations](#tips-and-recommendations)
 
 ---
 
@@ -1607,7 +1608,7 @@ perception1:addSightCallback(function(targetId, isDetected)
 end)
 ```
 
-## Audio Component
+## Audio System
 
 The engine exposes a global **Audio** interface to Lua scripts.
 Audio tracks must be defined in `audio_tracks.json` and loaded by the engine before playback.
